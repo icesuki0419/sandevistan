@@ -1,3 +1,8 @@
+import {
+    captureFrame,
+    drawTemporal,
+    resetTemporal
+} from "./temporal.js";
 import { drawDistortion } from "./distortion.js";
 import { startCamera } from "./camera.js";
 import { createSegmentation } from "./segmentation.js";
@@ -52,12 +57,21 @@ function onResults(results) {
     personCtx.restore();
 
     // 원본 카메라 영상 출력
-    ctx.clearRect(0, 0, width, height);
+    
+        ctx.clearRect(0, 0, width, height);
 
-    ctx.drawImage(
-        results.image,
-        0, 0, width, height
-    );
+        ctx.drawImage(
+            results.image,
+            0, 0, width, height
+        );
+
+        // 시간 지연 효과
+        if (active) {
+
+            captureFrame(canvas, now);
+
+            drawTemporal(ctx, now);
+        }
 
     // 산데비스탄 활성화
     
@@ -84,6 +98,9 @@ function onResults(results) {
             height,
             distortionIntensity
         );
+
+        // 현재 인물을 선명하게 다시 출력
+        ctx.drawImage(personCanvas, 0, 0);
     }
 }
   
@@ -166,6 +183,7 @@ document.addEventListener("keydown", (event) => {
         active = !active;
 
         clearTrails();
+        resetTemporal();
 
         if (active) {
 

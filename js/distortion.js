@@ -1,8 +1,6 @@
-
-// 화면 왜곡 설정
-const ZOOM_STRENGTH = 0.035;
-const RGB_SHIFT = 4;
-const VIGNETTE_STRENGTH = 0.55;
+const ZOOM_STRENGTH = 0.015;
+const RGB_SHIFT = 3;
+const VIGNETTE_STRENGTH = 0.45;
 
 // 영상 복사용 Canvas
 const buffer = document.createElement("canvas");
@@ -25,7 +23,7 @@ export function drawDistortion(ctx, width, height, intensity = 1) {
     ctx.save();
 
     // 1. 공간 왜곡 효과
-    ctx.globalAlpha = 0.12 * intensity;
+    ctx.globalAlpha = 0.04 * intensity;
 
     for (let i = 1; i <= 3; i++) {
 
@@ -49,7 +47,7 @@ export function drawDistortion(ctx, width, height, intensity = 1) {
     const shift = RGB_SHIFT * intensity;
 
     ctx.globalCompositeOperation = "screen";
-    ctx.globalAlpha = 0.12 * intensity;
+    ctx.globalAlpha = 0.04 * intensity;
 
     ctx.filter = "sepia(1) saturate(4) hue-rotate(100deg)";
     ctx.drawImage(buffer, -shift, 0);
