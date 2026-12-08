@@ -3,8 +3,8 @@ export async function startCamera(video) {
 
     const stream = await navigator.mediaDevices.getUserMedia({
         video: {
-            width: { ideal: 1280 },
-            height: { ideal: 720 },
+            width: { ideal: 640 },
+            height: { ideal: 360 },
             frameRate: { ideal: 30 }
         },
         audio: false
