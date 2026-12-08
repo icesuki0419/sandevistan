@@ -1,4 +1,9 @@
-
+import {
+    captureFrame,
+    drawTemporal,
+    resetTemporal
+} from "./temporal.js";
+import { drawDistortion } from "./distortion.js";
 import { startCamera } from "./camera.js";
 import { createSegmentation } from "./segmentation.js";
 
@@ -22,6 +27,7 @@ const personCtx = personCanvas.getContext("2d");
 let segmentation;
 let running = false;
 let active = false;
+let distortionIntensity = 0;
 
 // AI 분석 결과 처리
 function onResults(results) {
@@ -51,26 +57,53 @@ function onResults(results) {
     personCtx.restore();
 
     // 원본 카메라 영상 출력
-    ctx.clearRect(0, 0, width, height);
+    
+        ctx.clearRect(0, 0, width, height);
 
-    ctx.drawImage(
-        results.image,
-        0, 0, width, height
-    );
+        ctx.drawImage(
+            results.image,
+            0, 0, width, height
+        );
+
+        // 시간 지연 효과
+        if (active) {
+
+            captureFrame(canvas, now);
+
+            drawTemporal(ctx, now);
+        }
 
     // 산데비스탄 활성화
+    
     if (active) {
 
-        // 이전 모습으로 잔상 생성
         drawTrails(ctx, now);
 
-        // 현재 사람의 모습 출력
         ctx.drawImage(personCanvas, 0, 0);
 
-        // 현재 모습을 다음 잔상으로 저장
         captureTrail(personCanvas, now);
     }
+
+    // 화면 왜곡 강도 조절
+    const targetIntensity = active ? 1 : 0;
+
+    distortionIntensity +=
+        (targetIntensity - distortionIntensity) * 0.15;
+
+    if (distortionIntensity > 0.01) {
+
+        drawDistortion(
+            ctx,
+            width,
+            height,
+            distortionIntensity
+        );
+
+        // 현재 인물을 선명하게 다시 출력
+        ctx.drawImage(personCanvas, 0, 0);
+    }
 }
+  
 
 // 실시간 영상 분석
 async function processFrame() {
@@ -150,6 +183,7 @@ document.addEventListener("keydown", (event) => {
         active = !active;
 
         clearTrails();
+        resetTemporal();
 
         if (active) {
 
