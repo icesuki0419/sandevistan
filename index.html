@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANDEVISTAN</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <main>
+        <h1>SANDEVISTAN</h1>
+        <p>REAL-TIME VISUAL SIMULATOR</p>
+
+        <div class="camera-container">
+            <video id="webcam" autoplay playsinline muted></video>
+            <canvas id="output"></canvas>
+            <span id="status">CAMERA OFFLINE</span>
+        </div>
+
+        <button id="start-camera">START CAMERA</button>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"></script>
+    <script type="module" src="js/main.js"></script>
+
+</body>
+</html>
